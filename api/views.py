@@ -12,6 +12,8 @@ from rest_framework import mixins, generics, viewsets
 from blogs.models import Blog, Comment
 from blogs.serializers import BlogSerializer, CommentSerializer
 from .paginations import MyPagination
+from employees.filters import EmployeeFilter
+from rest_framework.filters import SearchFilter
 
 #--------------------- METHOD BASED VIEWS----------------------
 # @api_view(['GET','POST'])
@@ -267,6 +269,7 @@ class EmployeeViewSet(viewsets.ModelViewSet):
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
     pagination_class = MyPagination
+    filterset_class = EmployeeFilter
 
 class StudentsViewSet(viewsets.ModelViewSet):
     queryset = Student.objects.all()
@@ -290,6 +293,8 @@ class BlogDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Blog.objects.all()
     serializer_class = BlogSerializer
     lookup_field = 'pk'
+    filter_backends = [SearchFilter]
+    search_fields = ['title', 'content']
 
 class CommentDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Comment.objects.all()
